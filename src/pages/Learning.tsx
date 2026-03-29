@@ -1,17 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, BookOpen, CheckCircle2, Lock, PlayCircle, Sparkles, Loader2 } from 'lucide-react';
+import { 
+  ArrowLeft, 
+  BookOpen, 
+  CheckCircle2, 
+  Lock, 
+  PlayCircle, 
+  Sparkles, 
+  Loader2,
+  ChevronRight,
+  Zap,
+  Target,
+  Trophy,
+  Flame
+} from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 
 export default function Learning() {
   const navigate = useNavigate();
@@ -55,7 +66,7 @@ export default function Learning() {
         particleCount: 150,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#6366f1', '#10b981', '#f59e0b']
+        colors: ['#0052ff', '#f5ff7d', '#a9cdd3']
       });
       
       setTimeout(() => {
@@ -74,171 +85,242 @@ export default function Learning() {
 
   if (!selectedPivot) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <Card className="p-10 text-center border-slate-200 shadow-xl max-w-md">
-          <CardTitle className="text-2xl font-bold text-slate-800 mb-4">No pathway selected</CardTitle>
-          <Button onClick={() => navigate('/dashboard')} className="w-full bg-indigo-600 hover:bg-indigo-700">Return to Dashboard</Button>
-        </Card>
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="glass-card rounded-3xl p-12 text-center max-w-md border border-outline-variant">
+          <h2 className="text-3xl font-bold mb-4">No pathway selected</h2>
+          <Button 
+            onClick={() => navigate('/dashboard')} 
+            className="w-full h-14 bg-primary-container text-white hover:bg-primary-container/90 rounded-2xl font-bold"
+          >
+            Return to Dashboard
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] p-6 md:p-12">
-      <div className="max-w-4xl mx-auto space-y-10">
-        <Button 
-          variant="ghost" 
-          className="group text-slate-500 hover:text-slate-900 font-bold text-xs uppercase tracking-widest"
-          onClick={() => navigate('/dashboard')}
-        >
-          <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
-          Back to Dashboard
-        </Button>
-
-        <header className="space-y-6 text-center">
-          <div className="flex items-center justify-center gap-3 text-indigo-600">
-            <Sparkles className="w-6 h-6" />
-            <h2 className="text-xs font-black uppercase tracking-[0.3em]">Your Personalized Path</h2>
-          </div>
-          <h1 className="text-5xl font-black tracking-tight text-slate-800 leading-tight">
-            Mastering <span className="text-indigo-600">{selectedPivot.targetRole}</span>
-          </h1>
-          <div className="max-w-md mx-auto space-y-3">
-            <div className="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              <span>Path Progress</span>
-              <span>{Math.round((currentDay / 5) * 100)}%</span>
+    <div className="flex-1 overflow-y-auto p-8 lg:p-12">
+      <div className="max-w-5xl mx-auto space-y-12">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-label uppercase tracking-widest">
+                Upskilling Path
+              </div>
+              <span className="text-on-surface-variant text-xs font-label">Day {currentDay + 1} of 5</span>
             </div>
-            <Progress value={(currentDay / 5) * 100} className="h-2.5 bg-slate-100" />
+            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight">
+              The <span className="text-primary">Growth</span> Track
+            </h1>
+            <p className="text-on-surface-variant text-lg">
+              Mastering <span className="text-on-surface font-bold">{selectedPivot.targetRole}</span>
+            </p>
           </div>
+          <Button 
+            variant="outline" 
+            className="h-14 px-8 rounded-2xl border-outline-variant hover:bg-surface-container-high"
+            onClick={() => navigate('/dashboard')}
+          >
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            Back to Dashboard
+          </Button>
         </header>
 
-        {isLoading ? (
-          <div className="space-y-12 py-10">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center justify-center gap-8">
-                <Skeleton className="w-24 h-24 rounded-full" />
-                <Skeleton className="h-10 w-48 rounded-xl" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="relative py-12">
-            {/* Vertical Line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-1.5 bg-slate-100 -translate-x-1/2 rounded-full" />
-
-            <div className="space-y-20 relative">
-              {lessons.map((lesson, idx) => {
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Path Column */}
+          <div className="lg:col-span-4 relative py-8">
+            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-surface-container-highest -translate-x-1/2 rounded-full" />
+            
+            <div className="space-y-16 relative">
+              {[0, 1, 2, 3, 4].map((idx) => {
                 const isLocked = idx > currentDay;
                 const isCompleted = idx < currentDay;
                 const isCurrent = idx === currentDay;
+                const lesson = lessons[idx];
 
                 return (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className={`flex items-center justify-center ${idx % 2 === 0 ? 'md:justify-start md:pl-20' : 'md:justify-end md:pr-20'}`}
-                  >
-                    <div className="relative group">
-                      <button
-                        disabled={isLocked}
-                        onClick={() => setSelectedLessonIndex(idx)}
-                        className={`
-                          w-28 h-28 rounded-[2.5rem] flex items-center justify-center text-4xl shadow-xl transition-all duration-500 border-4
-                          ${isLocked ? 'bg-slate-100 text-slate-300 border-slate-50 cursor-not-allowed' : 
-                            isCompleted ? 'bg-emerald-500 text-white border-emerald-400 hover:scale-110 shadow-emerald-100' : 
-                            'bg-indigo-600 text-white border-indigo-400 hover:scale-110 ring-[12px] ring-indigo-50 shadow-indigo-100'}
-                        `}
-                      >
-                        {isCompleted ? <CheckCircle2 className="w-12 h-12" /> : isLocked ? <Lock className="w-10 h-10" /> : lesson.emoji}
-                      </button>
-                      
-                      <div className={`
-                        absolute top-1/2 -translate-y-1/2 whitespace-nowrap px-6 py-3 rounded-2xl shadow-xl border border-slate-100 bg-white font-black text-xs uppercase tracking-widest
-                        ${idx % 2 === 0 ? 'left-full ml-10' : 'right-full mr-10'}
-                        ${isLocked ? 'text-slate-300' : 'text-slate-700'}
-                      `}>
-                        Day {idx + 1}: {lesson.title}
-                      </div>
-                    </div>
-                  </motion.div>
+                  <div key={idx} className="flex flex-col items-center group">
+                    <motion.button
+                      whileHover={!isLocked ? { scale: 1.1 } : {}}
+                      onClick={() => !isLocked && setSelectedLessonIndex(idx)}
+                      className={cn(
+                        "w-20 h-20 rounded-3xl flex items-center justify-center text-2xl font-bold transition-all duration-500 border-4 z-10 relative",
+                        isLocked 
+                          ? "bg-surface-container-low text-on-surface-variant border-outline-variant cursor-not-allowed" 
+                          : isCompleted 
+                            ? "bg-primary-container text-white border-primary-container shadow-lg shadow-primary-container/20" 
+                            : "bg-surface-container-highest text-primary border-primary ring-8 ring-primary/10 shadow-xl shadow-primary/20"
+                      )}
+                    >
+                      {isCompleted ? <CheckCircle2 className="w-8 h-8" /> : `0${idx + 1}`}
+                      {isCurrent && (
+                        <div className="absolute -inset-2 rounded-[2rem] border-2 border-primary animate-ping opacity-20" />
+                      )}
+                    </motion.button>
+                    <span className={cn(
+                      "mt-4 text-[10px] font-label uppercase tracking-widest text-center max-w-[100px]",
+                      isLocked ? "text-on-surface-variant" : "text-on-surface font-bold"
+                    )}>
+                      {lesson?.title || `Module 0${idx + 1}`}
+                    </span>
+                  </div>
                 );
               })}
             </div>
           </div>
-        )}
 
-        {/* Lesson Dialog */}
-        <Dialog open={selectedLessonIndex !== null} onOpenChange={(open) => !open && setSelectedLessonIndex(null)}>
-          <DialogContent className="max-w-2xl p-0 overflow-hidden border-none rounded-[2.5rem] shadow-2xl">
-            {selectedLessonIndex !== null && (
-              <div className="flex flex-col h-[85vh]">
-                <div className="bg-slate-900 p-10 text-white relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
-                  <DialogHeader className="relative z-10">
-                    <div className="text-5xl mb-6 drop-shadow-lg">{lessons[selectedLessonIndex].emoji}</div>
-                    <DialogTitle className="text-3xl font-black tracking-tight leading-tight">{lessons[selectedLessonIndex].title}</DialogTitle>
-                    <DialogDescription className="text-slate-400 font-bold uppercase tracking-[0.2em] text-xs mt-2">
-                      Day {selectedLessonIndex + 1} • Knowledge Module
-                    </DialogDescription>
-                  </DialogHeader>
-                </div>
-
-                <div className="flex-grow overflow-y-auto p-10 space-y-10 bg-white">
-                  <section className="space-y-5">
-                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-indigo-500" />
-                      The Concept
-                    </h3>
-                    <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-lg text-slate-700 leading-relaxed font-medium">
-                      "{lessons[selectedLessonIndex].conceptSummary}"
-                    </div>
-                  </section>
-
-                  <section className="space-y-8">
-                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] flex items-center gap-2">
-                      <PlayCircle className="w-4 h-4 text-indigo-500" />
-                      Quick Quiz
-                    </h3>
-                    <div className="space-y-6">
-                      <p className="text-xl font-bold text-slate-800 leading-snug">{lessons[selectedLessonIndex].quickQuiz.question}</p>
-                      <RadioGroup value={quizAnswer || ''} onValueChange={setQuizAnswer} className="grid gap-4">
-                        {lessons[selectedLessonIndex].quickQuiz.options.map((option, oIdx) => (
-                          <div key={oIdx} className="flex items-center">
-                            <RadioGroupItem value={option} id={`opt-${oIdx}`} className="sr-only" />
-                            <Label 
-                              htmlFor={`opt-${oIdx}`}
-                              className={`flex-grow p-5 rounded-2xl border-2 cursor-pointer transition-all duration-300 font-bold text-sm ${quizAnswer === option ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-md' : 'border-slate-100 bg-slate-50 text-slate-600 hover:border-slate-200 hover:bg-white'}`}
-                            >
-                              {option}
-                            </Label>
-                          </div>
-                        ))}
-                      </RadioGroup>
-                    </div>
-                  </section>
-                </div>
-
-                <div className="p-10 bg-slate-50 border-t border-slate-100 flex justify-end gap-4">
-                  <Button variant="ghost" onClick={() => setSelectedLessonIndex(null)} className="font-bold text-slate-400 hover:text-slate-600">Dismiss</Button>
-                  <motion.div
-                    animate={quizFeedback === 'correct' ? { scale: [1, 1.05, 1] } : {}}
-                  >
-                    <Button 
-                      disabled={!quizAnswer || quizFeedback === 'correct'}
-                      className={`px-10 h-14 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl transition-all ${quizFeedback === 'correct' ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-100'}`}
-                      onClick={handleQuizSubmit}
-                    >
-                      {quizFeedback === 'correct' ? 'Verified ✨' : 'Verify Knowledge'}
-                    </Button>
-                  </motion.div>
-                </div>
+          {/* Content Column */}
+          <div className="lg:col-span-8 space-y-8">
+            {isLoading ? (
+              <div className="glass-card rounded-3xl p-12 border border-outline-variant space-y-6">
+                <Skeleton className="h-8 w-1/3" />
+                <Skeleton className="h-32 w-full" />
+                <Skeleton className="h-14 w-full" />
               </div>
-            )}
-          </DialogContent>
-        </Dialog>
+            ) : lessons[currentDay] ? (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="glass-card rounded-3xl p-10 border border-outline-variant relative overflow-hidden group"
+              >
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:bg-primary/10 transition-all duration-700" />
+                
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-16 h-16 rounded-2xl bg-primary-container flex items-center justify-center text-4xl shadow-lg shadow-primary-container/20">
+                      {lessons[currentDay].emoji}
+                    </div>
+                    <div>
+                      <p className="text-xs font-label uppercase tracking-widest text-primary mb-1">Active Module</p>
+                      <h3 className="text-3xl font-bold">{lessons[currentDay].title}</h3>
+                    </div>
+                  </div>
+
+                  <div className="space-y-6 mb-10">
+                    <div className="p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant">
+                      <p className="text-on-surface-variant leading-relaxed text-lg italic">
+                        "{lessons[currentDay].conceptSummary}"
+                      </p>
+                    </div>
+                  </div>
+
+                  <Button 
+                    className="h-16 px-10 bg-primary-container text-white hover:bg-primary-container/90 rounded-2xl font-bold text-lg shadow-xl shadow-primary-container/20 transition-all flex items-center gap-3 group/btn"
+                    onClick={() => setSelectedLessonIndex(currentDay)}
+                  >
+                    Take Quiz
+                    <ChevronRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              </motion.div>
+            ) : null}
+
+            {/* Bento Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="glass-card rounded-3xl p-6 border border-outline-variant flex flex-col justify-between">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
+                    <Flame className="w-5 h-5 text-secondary" />
+                  </div>
+                  <span className="text-2xl font-bold">4</span>
+                </div>
+                <p className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Weekly Momentum</p>
+              </div>
+
+              <div className="glass-card rounded-3xl p-6 border border-outline-variant flex flex-col justify-between">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Zap className="w-5 h-5 text-primary" />
+                  </div>
+                  <span className="text-2xl font-bold">1,240</span>
+                </div>
+                <p className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Skill Points</p>
+              </div>
+
+              <div className="glass-card rounded-3xl p-6 border border-outline-variant flex flex-col justify-between">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center">
+                    <Trophy className="w-5 h-5 text-tertiary" />
+                  </div>
+                  <span className="text-2xl font-bold">02</span>
+                </div>
+                <p className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Next Milestone</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Quiz Dialog */}
+      <Dialog open={selectedLessonIndex !== null} onOpenChange={(open) => !open && setSelectedLessonIndex(null)}>
+        <DialogContent className="max-w-2xl p-0 overflow-hidden border-outline-variant bg-surface-container-lowest rounded-[2rem] shadow-2xl">
+          {selectedLessonIndex !== null && lessons[selectedLessonIndex] && (
+            <div className="flex flex-col h-[80vh]">
+              <div className="p-10 bg-surface-container-low border-b border-outline-variant relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+                <DialogHeader className="relative z-10">
+                  <div className="text-5xl mb-6">{lessons[selectedLessonIndex].emoji}</div>
+                  <DialogTitle className="text-3xl font-bold tracking-tight">{lessons[selectedLessonIndex].title}</DialogTitle>
+                  <DialogDescription className="text-on-surface-variant font-label uppercase tracking-widest text-xs mt-2">
+                    Module 0{selectedLessonIndex + 1} • Knowledge Check
+                  </DialogDescription>
+                </DialogHeader>
+              </div>
+
+              <div className="flex-grow overflow-y-auto p-10 space-y-10">
+                <section className="space-y-8">
+                  <div className="flex items-center gap-3 text-primary">
+                    <PlayCircle className="w-5 h-5" />
+                    <h3 className="text-xs font-label uppercase tracking-widest">Quick Quiz</h3>
+                  </div>
+                  <div className="space-y-8">
+                    <p className="text-2xl font-bold leading-tight">{lessons[selectedLessonIndex].quickQuiz.question}</p>
+                    <RadioGroup value={quizAnswer || ''} onValueChange={setQuizAnswer} className="grid gap-4">
+                      {lessons[selectedLessonIndex].quickQuiz.options.map((option, oIdx) => (
+                        <div key={oIdx} className="flex items-center">
+                          <RadioGroupItem value={option} id={`opt-${oIdx}`} className="sr-only" />
+                          <Label 
+                            htmlFor={`opt-${oIdx}`}
+                            className={cn(
+                              "flex-grow p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 font-bold text-sm",
+                              quizAnswer === option 
+                                ? "border-primary bg-primary/10 text-primary shadow-lg shadow-primary/10" 
+                                : "border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-outline-variant/80 hover:bg-surface-container-high"
+                            )}
+                          >
+                            {option}
+                          </Label>
+                        </div>
+                      ))}
+                    </RadioGroup>
+                  </div>
+                </section>
+              </div>
+
+              <div className="p-10 bg-surface-container-low border-t border-outline-variant flex justify-end gap-4">
+                <Button variant="ghost" onClick={() => setSelectedLessonIndex(null)} className="font-bold text-on-surface-variant hover:text-on-surface">Dismiss</Button>
+                <motion.div
+                  animate={quizFeedback === 'correct' ? { scale: [1, 1.05, 1] } : {}}
+                >
+                  <Button 
+                    disabled={!quizAnswer || quizFeedback === 'correct'}
+                    className={cn(
+                      "px-10 h-14 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl transition-all",
+                      quizFeedback === 'correct' 
+                        ? "bg-secondary text-secondary-foreground hover:bg-secondary/90" 
+                        : "bg-primary-container text-white hover:bg-primary-container/90 shadow-primary-container/20"
+                    )}
+                    onClick={handleQuizSubmit}
+                  >
+                    {quizFeedback === 'correct' ? 'Verified ✨' : 'Verify Knowledge'}
+                  </Button>
+                </motion.div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
